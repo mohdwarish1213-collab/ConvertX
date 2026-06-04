@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer utilities {
+  .prose h1, .prose h2, .prose h3 {
+    font-family: var(--font-display);
+    color: var(--color-slate-900);
+  }
+}
+
+/* =============================================================================
+   CUSTOM THEME OVERRIDES: WHITE/LIGHT BLUE (LIGHT MODE) & BLACK/WHITE (DARK MODE)
+   ============================================================================= */
+
+/* 1. Base Document Page Styles */
+html, body, #root, .min-h-screen {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Force pure black backgrounds and white text inside dark mode */
+html.dark, html.dark body, html.dark #root, html.dark .min-h-screen {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* 2. Background Class Overrides - LIGHT mode (white / soft light blue) vs. DARK mode (pure black) */
+.bg-white, .dark\:bg-white, .bg-slate-50\/50, .bg-white\/95 {
+  background-color: #ffffff !important;
+}
+
+/* Base background classes mapped solely to soft light blue in Light Mode */
+.bg-slate-50, .bg-slate-100, .bg-slate-100\/50,
+.bg-cyan-50, .bg-cyan-50\/40, .bg-cyan-50\/50,
+.bg-slate-50\/20 {
+  background-color: #f0f9ff !important; /* Pristine light blue */
+}
+
+/* Force pure black backgrounds on literally EVERY block element inside Dark Mode, ignoring grey classes */
+html.dark section,
+html.dark header,
+html.dark footer,
+html.dark nav,
+html.dark main,
+html.dark aside,
+html.dark div,
+html.dark article,
+html.dark form,
+html.dark li,
+html.dark ul,
+html.dark ol,
+html.dark [class*="bg-slate-"],
+html.dark [class*="bg-cyan-950"],
+html.dark [class*="bg-cyan-900"],
+html.dark [class*="bg-cyan-50"],
+html.dark [class*="bg-white"] {
+  background-color: #000000 !important;
+}
+
+/* Preserve bright cyan/blue buttons & indicator backgrounds in Dark Mode */
+html.dark .bg-cyan-600,
+html.dark .bg-cyan-500,
+html.dark .bg-cyan-500\/10,
+html.dark .bg-cyan-500\/5,
+html.dark .bg-green-500,
+html.dark .bg-red-500,
+html.dark .bg-amber-500,
+html.dark [class*="bg-cyan-600"],
+html.dark [class*="bg-cyan-500"] {
+  background-color: #0284c7 !important; /* Sky/Cyan button colors kept readable */
+}
+
+/* 3. Cards & Container Borders styling */
+.rounded-xl, .rounded-2xl, .shadow-sm, .shadow-md, .shadow-xl {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-color: #e0f2fe !important; /* Soft light blue border */
+}
+
+/* Force pure black backgrounds and pure white texts/borders on cards in dark mode */
+html.dark .rounded-xl,
+html.dark .rounded-2xl,
+html.dark [class*="rounded-"],
+html.dark .shadow-sm,
+html.dark .shadow-md,
+html.dark .shadow-xl {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #334155 !important;
+}
+
+html.dark .border,
+html.dark .border-2,
+html.dark .border-dashed,
+html.dark .border-slate-100,
+html.dark .border-slate-150,
+html.dark .border-slate-200,
+html.dark .border-slate-250,
+html.dark .border-slate-850,
+html.dark .border-slate-900,
+html.dark .dark\:border-slate-800,
+html.dark .dark\:border-slate-850,
+html.dark .dark\:border-slate-900 {
+  border-color: #334155 !important; /* Steel-dark borders in dark mode */
+}
+
+/* Force light blue borders in Light Mode */
+.border, .border-2, .border-dashed,
+.border-slate-105, .border-slate-150, .border-slate-200, .border-slate-250 {
+  border-color: #e0f2fe !important;
+}
+
+/* 4. Text and Heading overrides */
+.text-slate-990, .text-slate-900, .text-slate-800, .text-slate-705, .text-slate-700, .text-slate-600, .text-slate-500, .text-slate-400 {
+  color: #334155 !important;
+}
+h1, h2, h3, h4, th, .font-bold {
+  color: #0f172a !important;
+}
+
+/* Force rich white text across elements in Dark Mode */
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6,
+html.dark p, html.dark span, html.dark li, html.dark label,
+html.dark th, html.dark td, html.dark button, html.dark a {
+  color: #ffffff !important;
+}
+
+/* Allow custom specific bright teal/cyan accent text to pop in both modes */
+.text-cyan-600, .text-cyan-500, .text-cyan-700, .dark\:text-cyan-400, .text-cyan-455, .text-cyan-405, .text-cyan-450 {
+  color: #0284c7 !important; /* Beautiful Sky Blue */
+}
+html.dark .text-cyan-600, html.dark .text-cyan-500, html.dark .text-cyan-700, html.dark .dark\:text-cyan-400, html.dark .text-cyan-455, html.dark .text-cyan-405, html.dark .text-cyan-450, html.dark .text-cyan-400 {
+  color: #38bdf8 !important; /* Bright Electric Blue on Black */
+}
+
+/* SVG icon shapes stays visible with fill/stroke color configuration */
+html.dark svg {
+  stroke: currentColor !important;
+}
+
+/* Color of icon arrow should be blue in both modes */
+svg[class*="lucide-chevron-"],
+svg[class*="lucide-arrow-"],
+.text-cyan-500 svg,
+.text-cyan-600 svg,
+.text-cyan-400 svg {
+  stroke: #0284c7 !important;
+}
+
+html.dark svg[class*="lucide-chevron-"],
+html.dark svg[class*="lucide-arrow-"] {
+  stroke: #38bdf8 !important;
+}
+
+html.dark .text-cyan-500 svg,
+html.dark .text-cyan-600 svg,
+html.dark .text-cyan-455 svg,
+html.dark .text-cyan-400 svg {
+  stroke: #38bdf8 !important;
+}
+
+/* 5. Inputs and forms */
+input, textarea, select {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #bae6fd !important; /* Light blue */
+}
+html.dark input, html.dark textarea, html.dark select {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid #475569 !important;
+}
+

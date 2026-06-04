@@ -1,0 +1,41 @@
+export interface FAQ {
+  question: string;
+  answer: string;
+}
+
+export interface KeywordData {
+  primary: string;
+  lsi: string[];
+}
+
+export interface Tool {
+  id: string; // e.g. "kg-to-lbs"
+  name: string; // e.g. "KG to LBS Converter"
+  slug: string; // e.g. "kg-to-lbs"
+  categoryId: string; // e.g. "unit-converter"
+  shortDescription: string; // For meta description and cards
+  description: string; // Longer introductory text
+  rating: number; // e.g. 4.9
+  ratingCount: number; // e.g. 482
+  usageCount?: string; // e.g. "254k" or badge "Most Popular"
+  keywords: KeywordData;
+  formula?: string; // Conversion formula explanation
+  aboutText: string; // 300+ words SEO-rich copy
+  faqs: FAQ[]; // schema markups targeting long-tails
+  isPopular?: boolean;
+}
+
+export interface ToolCategory {
+  id: string; // e.g. "unit-converter"
+  name: string; // e.g. "Unit Converters"
+  slug: string; // e.g. "unit-converter"
+  shortDescription: string;
+  description: string;
+  icon: string; // Name of Lucide Icon to render
+  toolIds: string[];
+}
+
+export interface SearchResult {
+  tool: Tool;
+  category: ToolCategory;
+}

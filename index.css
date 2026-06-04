@@ -1,0 +1,193 @@
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import { Ruler, ArrowRightLeft, Sparkles, Copy, Check } from 'lucide-react';
+
+export default function PixelToRem() {
+  const [pixels, setPixels] = useState<string>('16');
+  const [rem, setRem] = useState<string>('1');
+  const [baseSize, setBaseSize] = useState<number>(16);
+  const [copied, setCopied] = useState<boolean>(false);
+  const [activeMode, setActiveMode] = useState<'pxToRem' | 'remToPx'>('pxToRem');
+
+  const handlePxChange = (valStr: string) => {
+    setPixels(valStr);
+    setActiveMode('pxToRem');
+    if (valStr === '') {
+      setRem('');
+      return;
+    }
+    const val = parseFloat(valStr);
+    if (!isNaN(val)) {
+      setRem((val / baseSize).toString());
+    } else {
+      setRem('');
+    }
+  };
+
+  const handleRemChange = (valStr: string) => {
+    setRem(valStr);
+    setActiveMode('remToPx');
+    if (valStr === '') {
+      setPixels('');
+      return;
+    }
+    const val = parseFloat(valStr);
+    if (!isNaN(val)) {
+      setPixels((val * baseSize).toString());
+    } else {
+      setPixels('');
+    }
+  };
+
+  const handleBaseChange = (baseVal: number) => {
+    setBaseSize(baseVal);
+    // Recalculate with new base
+    if (activeMode === 'pxToRem') {
+      const val = parseFloat(pixels);
+      if (!isNaN(val)) setRem((val / baseVal).toString());
+    } else {
+      const val = parseFloat(rem);
+      if (!isNaN(val)) setPixels((val * baseVal).toString());
+    }
+  };
+
+  const handleCopyCode = () => {
+    const cssSnippet = `/* Scaled layout size */\nfont-size: ${rem}rem; /* ${pixels}px based on ${baseSize}px root */`;
+    navigator.clipboard.writeText(cssSnippet);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const commonSizes = [12, 14, 16, 18, 20, 24, 32, 48, 64];
+
+  return (
+    <div id="pixel-rem-container" className="space-y-6">
+      
+      {/* Base root adjust */}
+      <div className="flex flex-col sm:flex-row items-center justify-between bg-slate-50 dark:bg-slate-950 px-5 py-4 rounded-xl border border-slate-150 dark:border-slate-850 gap-3">
+        <span className="text-xs text-slate-500 font-bold uppercase tracking-wider block">
+          Root Document Font-scale Base (standard)
+        </span>
+        <div className="flex items-center gap-2">
+          <input
+            id="base-font-input"
+            type="number"
+            value={baseSize}
+            onChange={(e) => handleBaseChange(parseInt(e.target.value) || 16)}
+            className="w-16 p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-cyan-500 font-mono text-center font-bold text-xs"
+          />
+          <span className="text-xs text-slate-400 font-bold font-mono">PX = 1.0 REM</span>
+        </div>
+      </div>
+
+      {/* Inputs box */}
+      <div className="bg-white dark:bg-slate-900 border border-slate-205 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center relative">
+          
+          {/* Pixels Input */}
+          <div className="space-y-2">
+            <label className="text-xs font-bold text-slate-405 dark:text-slate-300 uppercase block">
+              Pixels (PX)
+            </label>
+            <div className="relative">
+              <input
+                id="pixels-input"
+                type="number"
+                value={pixels}
+                onChange={(e) => handlePxChange(e.target.value)}
+                placeholder="0"
+                className="w-full pl-4 pr-12 py-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 font-bold text-lg text-slate-900 dark:text-white"
+              />
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">
+                PX
+              </span>
+            </div>
+          </div>
+
+          <div className="flex justify-center md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 z-10 my-2 md:my-0">
+            <div className="bg-cyan-50 dark:bg-cyan-950/30 text-cyan-500 rounded-full p-3 border border-cyan-100 dark:border-cyan-950 transition-all shadow-md">
+              <ArrowRightLeft className="w-5 h-5" />
+            </div>
+          </div>
+
+          {/* REM Input */}
+          <div className="space-y-2">
+            <label className="text-xs font-bold text-slate-400 dark:text-slate-300 uppercase block">
+              Scale relative (REM)
+            </label>
+            <div className="relative">
+              <input
+                id="rem-input"
+                type="number"
+                value={rem}
+                onChange={(e) => handleRemChange(e.target.value)}
+                placeholder="0"
+                className="w-full pl-4 pr-12 py-4 bg-slate-50 dark:bg-slate-955 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 font-bold text-lg text-slate-900 dark:text-white"
+              />
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-cyan-500">
+                REM
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Live CSS exporter code snippet block */}
+        {pixels && rem && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-6 bg-cyan-50/50 dark:bg-slate-950 border border-cyan-100/50 dark:border-slate-850 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+          >
+            <div className="flex gap-3">
+              <div className="p-2 sm:p-3 bg-cyan-500/10 text-cyan-500 rounded-lg h-fit">
+                <Sparkles className="w-5 h-5" />
+              </div>
+              <div className="font-mono text-xs text-slate-800 dark:text-slate-200">
+                <div className="font-bold text-[10px] text-slate-450 uppercase mb-1 tracking-wider">Generated CSS rules:</div>
+                <div className="text-slate-900 dark:text-cyan-400 font-bold">font-size: <span className="text-cyan-500">{rem}rem</span>; <span className="text-slate-400 font-semibold">/* {pixels}px based on {baseSize}px */</span></div>
+              </div>
+            </div>
+
+            <button
+              onClick={handleCopyCode}
+              className="w-full sm:w-auto px-4 py-2.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white rounded-lg font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm shrink-0"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-4 h-4 text-cyan-405" />
+                  Copied snippet!
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4" />
+                  Copy CSS Snippet
+                </>
+              )}
+            </button>
+          </motion.div>
+        )}
+      </div>
+
+      {/* Grid equivalence scale reference */}
+      <div className="bg-slate-50 dark:bg-slate-950 border border-slate-150 dark:border-slate-850 rounded-2xl p-6">
+        <h3 className="text-base font-bold text-slate-900 dark:text-slate-50 font-display flex items-center gap-2 mb-4">
+          <Ruler className="w-4 h-4 text-cyan-500" />
+          Standard Typography Equivalence Matrix
+        </h3>
+        <div className="grid grid-cols-3 sm:grid-cols-9 gap-2">
+          {commonSizes.map((sz) => (
+            <div
+              key={sz}
+              onClick={() => handlePxChange(sz.toString())}
+              className="bg-white dark:bg-slate-900 border border-slate-200 hover:border-cyan-500 p-2 text-center rounded-lg cursor-pointer transition-all hover:scale-105"
+            >
+              <div className="text-[10px] text-slate-400 font-bold">{sz} PX</div>
+              <div className="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">{sz / baseSize} rem</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
